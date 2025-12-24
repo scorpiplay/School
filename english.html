@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мозговичок - Английский язык</title>
+    <link rel="stylesheet" href="static/styles/styleengl.css">
+    <link rel="stylesheet" href="static/styles/englishteor.css">
+    <style>
+        /* Дополнительные стили для английской страницы */
+        .english-bg-element {
+            position: fixed;
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 20px;
+            font-weight: bold;
+            animation: floatElement 15s linear infinite;
+            z-index: 1;
+            font-family: 'Arial', sans-serif;
+            pointer-events: none;
+        }
+        
+        .english-word {
+            background: rgba(255, 107, 107, 0.1);
+            padding: 6px 10px;
+            border-radius: 8px;
+            backdrop-filter: blur(5px);
+        }
+        
+        .english-letter {
+            font-size: 24px;
+        }
+        
+        @keyframes floatElement {
+            0% { 
+                transform: translate(0, 0) rotate(0deg); 
+                opacity: 0; 
+            }
+            10% { 
+                opacity: 0.6; 
+            }
+            90% { 
+                opacity: 0.6; 
+            }
+            100% { 
+                transform: translate(100px, -100px) rotate(360deg); 
+                opacity: 0; 
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="topPanel">
+        <div class="header-content">
+            <a href="index.html" class="back-button">
+                <span class="back-arrow">←</span>
+                Назад
+            </a>
+            <div class="header-title">
+                <span class="title-text">Английский язык</span>
+                <div class="animated-elements">
+                    <span class="emoji">🔤</span>
+                    <span class="emoji">🇬🇧</span>
+                    <span class="emoji">📚</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Английские слова на фоне -->
+    <div class="english-bg-element english-word" style="top: 20%; left: 10%; animation-delay: 0s;">Hello</div>
+    <div class="english-bg-element english-word" style="top: 60%; left: 15%; animation-delay: 2s;">Book</div>
+    <div class="english-bg-element english-word" style="top: 80%; left: 40%; animation-delay: 4s;">School</div>
+    <div class="english-bg-element english-word" style="top: 40%; left: 80%; animation-delay: 1s;">Friend</div>
+    <div class="english-bg-element english-word" style="top: 25%; left: 60%; animation-delay: 3s;">Family</div>
+    <div class="english-bg-element english-word" style="top: 70%; left: 70%; animation-delay: 5s;">Teacher</div>
+    <div class="english-bg-element english-word" style="top: 15%; left: 30%; animation-delay: 6s;">Happy</div>
+    <div class="english-bg-element english-word" style="top: 55%; left: 85%; animation-delay: 7s;">Learn</div>
+    
+    <!-- Английские буквы на фоне -->
+    <div class="english-bg-element english-letter" style="top: 15%; left: 50%; animation-delay: 1s;">A</div>
+    <div class="english-bg-element english-letter" style="top: 55%; left: 20%; animation-delay: 3s;">B</div>
+    <div class="english-bg-element english-letter" style="top: 35%; left: 90%; animation-delay: 5s;">C</div>
+    <div class="english-bg-element english-letter" style="top: 75%; left: 65%; animation-delay: 7s;">D</div>
+    <div class="english-bg-element english-letter" style="top: 45%; left: 25%; animation-delay: 9s;">E</div>
+    <div class="english-bg-element english-letter" style="top: 65%; left: 45%; animation-delay: 11s;">F</div>
+    
+    <div class="content">
+        <div class="top-row">
+            <a href="englishteor.html" class="section button-section">
+                <h2>Теория</h2>
+                <p>Учи новые английские слова и запоминай их!</p>
+            </a>
+            
+            <a href="praktikEngl.html" class="section button-section">
+                <h2>Практика</h2>
+                <p>Изучай готовые фразы для общения!</p>
+            </a>
+            
+            <a href="razminka.html" class="section button-section">
+                <h2>Физкульт минутка</h2>
+                <p>Играй и учи английский весело!</p>
+            </a>
+        </div>
+        
+        <!-- Большая карточка про английский -->
+        <div class="section english-quote">
+            <h2>Английский язык - ключ к миру! 🌍</h2>
+            <p class="quote">Весёлый и интересный язык, на котором говорят дети и взрослые по всему миру! Учи английский и открывай новые возможности!</p>
+            <div class="english-examples">
+                <div class="english-example">Hello - Привет</div>
+                <div class="english-example">Goodbye - Пока</div>
+                <div class="english-example">Thank you - Спасибо</div>
+                <div class="english-example">Please - Пожалуйста</div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

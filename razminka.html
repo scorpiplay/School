@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мозговичок - Физкультминутка</title>
+    <link rel="stylesheet" href="static/styles/razminka.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            font-family: 'Arial', sans-serif;
+        }
+    </style>
+</head>
+<body>
+    <!-- Верхняя панель -->
+    <div class="topPanel">
+        <div class="header-content">
+            <a href="index.html" class="back-button">
+                <span class="back-arrow">←</span> Назад
+            </a>
+            <div class="header-title">
+                <span class="title-text">Физкультминутка</span>
+                <div class="animated-elements">
+                    <span class="emoji">💪</span>
+                    <span class="emoji">🏃‍♂️</span>
+                    <span class="emoji">🌟</span>
+                </div>
+            </div>
+            <div style="width: 130px;"></div> <!-- Для баланса -->
+        </div>
+    </div>
+    
+    <!-- Информация о траектории -->
+    <div class="trajectory-info" id="trajectoryInfo">
+        Траектория: <span id="currentTraj">Квадрат</span>
+    </div>
+    
+    <!-- Контейнер-бордер -->
+    <div class="star-container">
+        <!-- Звёздочка -->
+        <div class="flying-star star-square" id="star"></div>
+    </div>
+    
+    <!-- Панель управления -->
+    <div class="control-panel">
+        <div class="controls-row">
+            <button class="traj-btn active" data-traj="square" data-name="Квадрат">□ Квадрат</button>
+            <button class="traj-btn" data-traj="x" data-name="Диагонали">✕ Диагонали</button>
+        </div>
+        <div class="controls-row">
+            <button class="traj-btn" data-traj="zigzag" data-name="Зигзаг">⤡ Зигзаг</button>
+            <button class="traj-btn" data-traj="diamond" data-name="Ромб">◇ Ромб</button>
+            <button class="traj-btn" data-traj="random" data-name="Случайно">🎲 Случайно</button>
+        </div>
+        
+        <!-- Регулятор скорости -->
+        <div class="speed-control">
+            <span>Скорость:</span>
+            <input type="range" min="1" max="10" value="5" class="speed-slider" id="speedSlider">
+            <span class="speed-value" id="speedValue">5x</span>
+        </div>
+    </div>
+    
+    <script>
+        const star = document.getElementById('star');
+        const buttons = document.querySelectorAll('.traj-btn');
+        const speedSlider = document.getElementById('speedSlider');
+        const speedValue = document.getElementById('speedValue');
+        const currentTrajSpan = document.getElementById('currentTraj');
+        
+        let currentTrajClass = 'star-square';
+        
+        // Список траекторий
+        const trajectories = [
+            {id: 'square', name: 'Квадрат', class: 'star-square', duration: 8},
+            {id: 'circle', name: 'Круг', class: 'star-circle', duration: 10},
+            {id: 'x', name: 'Диагонали', class: 'star-x', duration: 6},
+            {id: 'eight', name: 'Восьмёрка', class: 'star-eight', duration: 12},
+            {id: 'zigzag', name: 'Зигзаг', class: 'star-zigzag', duration: 7},
+            {id: 'spiral', name: 'Спираль', class: 'star-spiral', duration: 15},
+            {id: 'diamond', name: 'Ромб', class: 'star-diamond', duration: 9}
+        ];
+        
+        // Функция смены траектории
+        function changeTrajectory(trajId, trajName) {
+            // Находим траекторию
+            const traj = trajectories.find(t => t.id === trajId);
+            if (!traj) return;
+            
+            // Удаляем все классы траекторий
+            trajectories.forEach(t => {
+                star.classList.remove(t.class);
+            });
+            
+            // Добавляем новую траекторию
+            star.classList.add(traj.class);
+            currentTrajClass = traj.class;
+            
+            // Обновляем скорость для новой траектории
+            updateSpeed();
+            
+            // Обновляем информацию
+            currentTrajSpan.textContent = trajName;
+            
+            // Анимация смены
+            const info = document.getElementById('trajectoryInfo');
+            info.style.transform = 'translateX(-50%) scale(1.1)';
+            setTimeout(() => {
+                info.style.transform = 'translateX(-50%)';
+            }, 200);
+        }
+        
+        // Функция случайной траектории
+        function randomTrajectory() {
+            // Исключаем "random" из выбора
+            const availableTrajs = trajectories.filter(t => t.id !== 'random');
+            const randomTraj = availableTrajs[Math.floor(Math.random() * availableTrajs.length)];
+            
+            // Находим кнопку этой траектории
+            const button = Array.from(buttons).find(btn => 
+                btn.dataset.traj === randomTraj.id
+            );
+            
+            if (button) {
+                // Снимаем активность со всех кнопок
+                buttons.forEach(btn => btn.classList.remove('active'));
+                // Активируем выбранную кнопку
+                button.classList.add('active');
+                // Меняем траекторию
+                changeTrajectory(randomTraj.id, randomTraj.name);
+            }
+        }
+        
+        // Обновление скорости
+        function updateSpeed() {
+            const speed = parseFloat(speedSlider.value);
+            
+            // Обновляем отображение скорости
+            speedValue.textContent = speed + 'x';
+            
+            // Находим текущую траекторию
+            const currentTraj = trajectories.find(t => t.class === currentTrajClass);
+            if (!currentTraj) return;
+            
+            // Рассчитываем новую продолжительность
+            const newDuration = currentTraj.duration / speed;
+            
+            // Применяем новую скорость
+            star.style.animationDuration = newDuration + 's';
+        }
+        
+        // Клик по звёздочке
+        star.addEventListener('click', function() {
+            const colors = [
+                '#ffd93d', '#ff6b6b', '#667eea', '#56efac', 
+                '#ff8e53', '#f093fb', '#7dd3fc', '#ffb6c1'
+            ];
+            
+            const randomColor = colors[Math.floor(Math.random() * colors.length)];
+            
+            // Сохраняем текущую трансформацию
+            const currentTransform = star.style.transform;
+            
+            // Анимация клика
+            star.style.background = randomColor;
+            star.style.transform = currentTransform + ' scale(1.6)';
+            star.style.filter = 'drop-shadow(0 0 30px rgba(255, 217, 61, 1))';
+            
+            setTimeout(() => {
+                star.style.transform = currentTransform;
+                star.style.filter = 'drop-shadow(0 0 15px rgba(255, 217, 61, 0.8))';
+            }, 300);
+        });
+        
+        // Обработчики для кнопок
+        buttons.forEach(button => {
+            button.addEventListener('click', function() {
+                const trajId = this.dataset.traj;
+                const trajName = this.dataset.name;
+                
+                if (trajId === 'random') {
+                    randomTrajectory();
+                } else {
+                    // Снимаем активность со всех кнопок
+                    buttons.forEach(btn => btn.classList.remove('active'));
+                    // Активируем текущую кнопку
+                    this.classList.add('active');
+                    // Меняем траекторию
+                    changeTrajectory(trajId, trajName);
+                }
+            });
+        });
+        
+        // Обработчик для слайдера скорости
+        speedSlider.addEventListener('input', updateSpeed);
+        
+        // Инициализация скорости
+        updateSpeed();
+        
+        // Автоматическая смена траекторий каждые 30 секунд
+        setInterval(randomTrajectory, 30000);
+    </script>
+</body>
+</html>

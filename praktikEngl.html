@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мозговичок - Тест: Числительные и Местоимения</title>
+    <link rel="stylesheet" href="static/styles/praktikEngl.css">
+    <link rel="stylesheet" href="static/styles/style.css">
+</head>
+<body>
+    <!-- Верхняя панель -->
+    <div class="topPanel">
+        <div class="header-content">
+            <a href="english.html" class="back-button">
+                <span class="back-arrow">←</span> Назад
+            </a>
+            <div class="header-title">
+                <span class="title-text">Тест: Английский</span>
+                <div class="animated-elements">
+                    <span class="emoji">📝</span>
+                    <span class="emoji">🔢</span>
+                    <span class="emoji">🏆</span>
+                </div>
+            </div>
+            <div style="width: 130px;"></div>
+        </div>
+    </div>
+    
+    <!-- Всплывающая подсказка -->
+    <div class="hint-bubble" id="hintBubble">
+        <div class="hint-icon">💡</div>
+        <div class="hint-text" id="hintText">Выберите один вариант ответа!</div>
+    </div>
+    
+    <!-- Модальное окно с результатом -->
+    <div class="result-modal" id="resultModal">
+        <div class="result-icon" id="resultIcon">🎉</div>
+        <h2 class="result-title" id="resultTitle">Отличный результат!</h2>
+        <div class="result-score" id="resultScore">9/10</div>
+        <div class="result-stats">
+            <div class="stat-item">
+                <div class="stat-value" id="correctCount">9</div>
+                <div class="stat-label">Правильно</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="incorrectCount">1</div>
+                <div class="stat-label">Ошибки</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="percentage">90%</div>
+                <div class="stat-label">Успех</div>
+            </div>
+        </div>
+        <p class="result-message" id="resultMessage">Вы отлично знаете английские числительные и местоимения!</p>
+        <button class="nav-btn" onclick="restartTest()">Пройти ещё раз</button>
+        <button class="nav-btn check" onclick="closeResult()">Закрыть</button>
+    </div>
+    
+    <div class="content">
+        <!-- Заголовок теста -->
+        <div class="test-header">
+            <h1 class="test-title">Тест по английскому языку</h1>
+            <p class="test-subtitle">Проверьте знание числительных и указательных местоимений</p>
+        </div>
+        
+
+        
+        <!-- Вопросы теста -->
+        <div id="questionsContainer">
+            <!-- Вопросы будут добавляться динамически через JavaScript -->
+        </div>
+        
+        <!-- Кнопки навигации -->
+        <div class="test-navigation">
+            <button class="nav-btn check" id="checkBtn" onclick="checkAnswer()" disabled>Проверить ответ</button>
+            <button class="nav-btn" id="nextBtn" onclick="nextQuestion()">Далее →</button>
+        </div>
+    </div>
+    
+    <script>
+        // Данные теста
+        const testQuestions = [
+            {
+                id: 1,
+                type: 'numbers',
+                typeText: 'Числительные',
+                question: 'Как пишется число <span class="highlight">47</span> по-английски?',
+                answers: [
+                    { text: 'forty-seven', correct: true, hint: 'Десятки + единицы через дефис' },
+                    { text: 'fourty-seven', correct: false, hint: '40 пишется forty (без u!)' },
+                    { text: 'forty seven', correct: false, hint: 'Нужен дефис' },
+                    { text: 'fourty seven', correct: false, hint: 'Две ошибки!' }
+                ]
+            },
+            {
+                id: 2,
+                type: 'pronouns',
+                typeText: 'Местоимения',
+                question: 'Выберите правильный вариант: "<span class="highlight">Эти</span> книги интересные"',
+                answers: [
+                    { text: 'This books are interesting', correct: false, hint: 'This для единственного числа' },
+                    { text: 'That books are interesting', correct: false, hint: 'That для единственного числа' },
+                    { text: 'These books are interesting', correct: true, hint: 'These = эти (мн. число)' },
+                    { text: 'Those books are interesting', correct: false, hint: 'Those = те (далекие)' }
+                ]
+            },
+            {
+                id: 3,
+                type: 'numbers',
+                typeText: 'Числительные',
+                question: 'Как будет <span class="highlight">11</span> по-английски?',
+                answers: [
+                    { text: 'oneteen', correct: false, hint: 'Не существует!' },
+                    { text: 'eleven', correct: true, hint: 'Исключение, нужно запомнить' },
+                    { text: 'ten-one', correct: false, hint: 'Так не говорят' },
+                    { text: 'firsteen', correct: false, hint: 'Первое - first' }
+                ]
+            },
+            {
+                id: 4,
+                type: 'pronouns',
+                typeText: 'Местоимения',
+                question: 'Переведите: "<span class="highlight">Тот</span> дом очень большой"',
+                answers: [
+                    { text: 'This house is very big', correct: false, hint: 'This = этот (близкий)' },
+                    { text: 'That house is very big', correct: true, hint: 'That = тот (далекий)' },
+                    { text: 'These house is very big', correct: false, hint: 'These для множественного числа' },
+                    { text: 'It house is very big', correct: false, hint: 'It = оно' }
+                ]
+            },
+            {
+                id: 5,
+                type: 'numbers',
+                typeText: 'Числительные',
+                question: 'Какое число соответствует "<span class="highlight">twenty-one</span>"?',
+                answers: [
+                    { text: '12', correct: false, hint: 'Twelve = 12' },
+                    { text: '21', correct: true, hint: 'Twenty-one = 21' },
+                    { text: '20', correct: false, hint: 'Twenty = 20' },
+                    { text: '22', correct: false, hint: 'Twenty-two = 22' }
+                ]
+            },
+            {
+                id: 6,
+                type: 'pronouns',
+                typeText: 'Местоимения',
+                question: 'Выберите правильное местоимение для "<span class="highlight">эти яблоки</span>"',
+                answers: [
+                    { text: 'this apples', correct: false, hint: 'This для единственного числа' },
+                    { text: 'that apples', correct: false, hint: 'That для единственного числа' },
+                    { text: 'these apples', correct: true, hint: 'These для множественного числа' },
+                    { text: 'it apples', correct: false, hint: 'It для предметов' }
+                ]
+            },
+            {
+                id: 7,
+                type: 'numbers',
+                typeText: 'Числительные',
+                question: 'Как пишется <span class="highlight">90</span> по-английски?',
+                answers: [
+                    { text: 'ninety', correct: true, hint: 'Девяносто = ninety' },
+                    { text: 'ninty', correct: false, hint: 'Ошибка в написании' },
+                    { text: 'ninteen', correct: false, hint: 'Nineteen = 19' },
+                    { text: 'ninty-nine', correct: false, hint: 'Ninety-nine = 99' }
+                ]
+            },
+            {
+                id: 8,
+                type: 'pronouns',
+                typeText: 'Местоимения',
+                question: 'Какое местоимение используется для предметов <span class="highlight">далеко</span>?',
+                answers: [
+                    { text: 'this', correct: false, hint: 'Для близких предметов' },
+                    { text: 'that', correct: true, hint: 'Для далеких предметов' },
+                    { text: 'these', correct: false, hint: 'Для близких (мн. число)' },
+                    { text: 'those', correct: true, hint: 'Для далеких (мн. число)' }
+                ]
+            },
+            {
+                id: 9,
+                type: 'numbers',
+                typeText: 'Числительные',
+                question: 'Переведите: "<span class="highlight">fifty-five</span>"',
+                answers: [
+                    { text: '15', correct: false, hint: 'Fifteen = 15' },
+                    { text: '50', correct: false, hint: 'Fifty = 50' },
+                    { text: '55', correct: true, hint: 'Fifty-five = 55' },
+                    { text: '65', correct: false, hint: 'Sixty-five = 65' }
+                ]
+            },
+            {
+                id: 10,
+                type: 'pronouns',
+                typeText: 'Местоимения',
+                question: 'Выберите предложение с правильным местоимением',
+                answers: [
+                    { text: 'This cars are fast', correct: false, hint: 'This для единственного числа' },
+                    { text: 'Those car is fast', correct: false, hint: 'Those для множественного числа' },
+                    { text: 'That cars are fast', correct: false, hint: 'Несоответствие числа' },
+                    { text: 'These cars are fast', correct: true, hint: 'Все согласовано' }
+                ]
+            }
+        ];
+
+        // Переменные состояния
+        let currentQuestionIndex = 0;
+        let userAnswers = new Array(testQuestions.length).fill(null);
+        let correctAnswers = 0;
+        let startTime = Date.now();
+        let timerInterval;
+
+        // Инициализация теста
+        function initTest() {
+            renderQuestion();
+            startTimer();
+            updateProgress();
+        }
+
+        // Рендер вопроса
+        function renderQuestion() {
+            const question = testQuestions[currentQuestionIndex];
+            const container = document.getElementById('questionsContainer');
+            
+            // Удаляем предыдущий вопрос
+            container.innerHTML = '';
+            
+            // Создаем карточку вопроса
+            const questionHTML = `
+                <div class="question-card">
+                    <div class="question-number">${question.id}</div>
+                    <div class="question-type ${question.type}">${question.typeText}</div>
+                    <div class="question-text">${question.question}</div>
+                    <div class="answers-grid">
+                        ${question.answers.map((answer, index) => `
+                            <div class="answer-option ${userAnswers[currentQuestionIndex] === index ? 'selected' : ''}" 
+                                 onclick="selectAnswer(${index})"
+                                 data-correct="${answer.correct}">
+                                <div class="answer-text">${answer.text}</div>
+                                <div class="answer-hint">${answer.hint}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+            
+            container.innerHTML = questionHTML;
+            
+            // Обновляем кнопки
+            updateNavigationButtons();
+        }
+
+        // Выбор ответа
+        function selectAnswer(index) {
+            const question = testQuestions[currentQuestionIndex];
+            const options = document.querySelectorAll('.answer-option');
+            
+            // Снимаем выделение со всех вариантов
+            options.forEach(option => {
+                option.classList.remove('selected');
+                // Убираем классы правильности/неправильности если они есть
+                option.classList.remove('correct', 'wrong');
+            });
+            
+            // Выделяем выбранный вариант
+            options[index].classList.add('selected');
+            userAnswers[currentQuestionIndex] = index;
+            
+            // Активируем кнопку "Проверить"
+            document.getElementById('checkBtn').disabled = false;
+            
+            // Показываем подсказку
+            showHint(question.answers[index].hint);
+        }
+
+        // Проверка ответа
+        function checkAnswer() {
+            const question = testQuestions[currentQuestionIndex];
+            const selectedIndex = userAnswers[currentQuestionIndex];
+            const options = document.querySelectorAll('.answer-option');
+            
+            if (selectedIndex === null) {
+                showHint('Сначала выберите ответ!');
+                return;
+            }
+            
+            const isCorrect = question.answers[selectedIndex].correct;
+            
+            // Подсвечиваем все варианты
+            options.forEach((option, index) => {
+                if (question.answers[index].correct) {
+                    option.classList.add('correct');
+                } else if (index === selectedIndex && !question.answers[index].correct) {
+                    option.classList.add('wrong');
+                }
+            });
+            
+            // Блокируем дальнейший выбор
+            options.forEach(option => {
+                option.style.pointerEvents = 'none';
+            });
+            
+            // Обновляем счетчик правильных ответов
+            if (isCorrect) {
+                correctAnswers++;
+            }
+            
+            // Активируем кнопку "Далее"
+            document.getElementById('nextBtn').disabled = false;
+            document.getElementById('checkBtn').disabled = true;
+            
+            // Показываем результат проверки
+            showHint(isCorrect ? 
+                '✅ Верно! Отличная работа!' : 
+                '❌ Неправильно. Запомните правильный ответ!');
+        }
+
+        // Навигация
+        function nextQuestion() {
+            if (currentQuestionIndex < testQuestions.length - 1) {
+                currentQuestionIndex++;
+                renderQuestion();
+                updateProgress();
+            } else {
+                finishTest();
+            }
+        }
+
+        function prevQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                renderQuestion();
+                updateProgress();
+            }
+        }
+
+        // Обновление прогресса
+        function updateProgress() {
+            const progressFill = document.getElementById('progressFill');
+            const currentQuestion = document.getElementById('currentQuestion');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const checkBtn = document.getElementById('checkBtn');
+            
+            // Прогресс бар
+            const progress = ((currentQuestionIndex + 1) / testQuestions.length) * 100;
+            progressFill.style.width = `${progress}%`;
+            
+            // Текст прогресса
+            currentQuestion.textContent = `Вопрос ${currentQuestionIndex + 1} из ${testQuestions.length}`;
+            
+            // Кнопки навигации
+            prevBtn.disabled = currentQuestionIndex === 0;
+            nextBtn.disabled = currentQuestionIndex === testQuestions.length - 1 || userAnswers[currentQuestionIndex] === null;
+            checkBtn.disabled = userAnswers[currentQuestionIndex] === null;
+        }
+
+        // Таймер
+        function startTimer() {
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                const elapsed = Math.floor((Date.now() - startTime) / 1000);
+                const minutes = Math.floor(elapsed / 60).toString().padStart(2, '0');
+                const seconds = (elapsed % 60).toString().padStart(2, '0');
+                document.getElementById('timer').textContent = `⏱️ ${minutes}:${seconds}`;
+            }, 1000);
+        }
+
+        // Всплывающая подсказка
+        function showHint(text) {
+            const hintBubble = document.getElementById('hintBubble');
+            const hintText = document.getElementById('hintText');
+            
+            hintText.textContent = text;
+            hintBubble.classList.add('show');
+            
+            setTimeout(() => {
+                hintBubble.classList.remove('show');
+            }, 3000);
+        }
+
+        // Завершение теста
+        function finishTest() {
+            clearInterval(timerInterval);
+            
+            const total = testQuestions.length;
+            const percentage = Math.round((correctAnswers / total) * 100);
+            const timeSpent = Math.floor((Date.now() - startTime) / 1000);
+            
+            // Определяем иконку и заголовок по результату
+            let icon, title, message;
+            
+            if (percentage >= 90) {
+                icon = '🏆'; title = 'Отличный результат!'; 
+                message = 'Вы отлично знаете английские числительные и местоимения!';
+            } else if (percentage >= 70) {
+                icon = '👍'; title = 'Хороший результат!';
+                message = 'Неплохо, но есть что повторить!';
+            } else if (percentage >= 50) {
+                icon = '🤔'; title = 'Неплохо, но можно лучше';
+                message = 'Повторите материал и попробуйте снова!';
+            } else {
+                icon = '📚'; title = 'Пора учиться!';
+                message = 'Вам нужно повторить тему ещё раз!';
+            }
+            
+            // Заполняем результат
+            document.getElementById('resultIcon').textContent = icon;
+            document.getElementById('resultTitle').textContent = title;
+            document.getElementById('resultScore').textContent = `${correctAnswers}/${total}`;
+            document.getElementById('correctCount').textContent = correctAnswers;
+            document.getElementById('incorrectCount').textContent = total - correctAnswers;
+            document.getElementById('percentage').textContent = `${percentage}%`;
+            document.getElementById('resultMessage').textContent = message;
+            
+            // Показываем модальное окно
+            document.getElementById('resultModal').classList.add('active');
+        }
+
+        // Закрытие результата
+        function closeResult() {
+            document.getElementById('resultModal').classList.remove('active');
+        }
+
+        // Рестарт теста
+        function restartTest() {
+            currentQuestionIndex = 0;
+            userAnswers = new Array(testQuestions.length).fill(null);
+            correctAnswers = 0;
+            startTime = Date.now();
+            
+            closeResult();
+            initTest();
+        }
+
+        // Инициализация при загрузке
+        document.addEventListener('DOMContentLoaded', initTest);
+    </script>
+</body>
+</html>

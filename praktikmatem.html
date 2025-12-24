@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мозговичок - Тест: Умножение и Деление</title>
+    <link rel="stylesheet" href="static/styles/praktikmatem.css">
+    <link rel="stylesheet" href="static/styles/style.css">
+</head>
+<body>
+    <div class="topPanel">
+        <div class="header-content">
+            <a href="matematik.html" class="back-button">
+                <span class="back-arrow">←</span> Назад
+            </a>
+            <div class="header-title">
+                <span class="title-text">Тест: Математика</span>
+                <div class="animated-elements">
+                    <span class="emoji">✖️</span>
+                    <span class="emoji">➗</span>
+                    <span class="emoji">🧮</span>
+                </div>
+            </div>
+            <div style="width: 130px;"></div>
+        </div>
+    </div>
+    
+    <div class="hint-bubble" id="hintBubble">
+        <div class="hint-icon">💡</div>
+        <div class="hint-text" id="hintText">Выберите один вариант ответа!</div>
+    </div>
+    
+    <div class="result-modal" id="resultModal">
+        <div class="result-icon" id="resultIcon">🏆</div>
+        <h2 class="result-title" id="resultTitle">Математический гений!</h2>
+        <div class="result-score" id="resultScore">10/10</div>
+        <div class="result-stats">
+            <div class="stat-item">
+                <div class="stat-value" id="correctCount">10</div>
+                <div class="stat-label">Правильно</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="incorrectCount">0</div>
+                <div class="stat-label">Ошибки</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="percentage">100%</div>
+                <div class="stat-label">Успех</div>
+            </div>
+        </div>
+        <p class="result-message" id="resultMessage">Вы отлично справились с умножением и делением!</p>
+        <button class="nav-btn" onclick="restartTest()">Пройти ещё раз</button>
+        <button class="nav-btn check" onclick="closeResult()">Закрыть</button>
+    </div>
+    
+    <div class="content">
+        <div class="test-header">
+            <h1 class="test-title">Тест по математике</h1>
+            <p class="test-subtitle">Умножение и деление в пределах 10</p>
+        </div>
+        
+        <div id="questionsContainer"></div>
+        
+        <div class="test-navigation">
+            <button class="nav-btn check" id="checkBtn" onclick="checkAnswer()" disabled>Проверить ответ</button>
+            <button class="nav-btn" id="nextBtn" onclick="nextQuestion()">Далее →</button>
+        </div>
+    </div>
+    
+    <script>
+        const testQuestions = [
+            {
+                id: 1,
+                type: 'multiplication',
+                typeText: 'Умножение',
+                question: 'Сколько будет <span class="math-highlight">3 × 4</span>?',
+                answers: [
+                    { text: '7', correct: false },
+                    { text: '12', correct: true },
+                    { text: '8', correct: false },
+                    { text: '10', correct: false }
+                ]
+            },
+            {
+                id: 2,
+                type: 'division',
+                typeText: 'Деление',
+                question: 'Разделите <span class="math-highlight">20 ÷ 4</span>',
+                answers: [
+                    { text: '3', correct: false },
+                    { text: '4', correct: false },
+                    { text: '5', correct: true },
+                    { text: '6', correct: false }
+                ]
+            },
+            {
+                id: 3,
+                type: 'multiplication',
+                typeText: 'Умножение',
+                question: 'Сколько будет <span class="math-highlight">6 × 2</span>?',
+                answers: [
+                    { text: '8', correct: false },
+                    { text: '10', correct: false },
+                    { text: '12', correct: true },
+                    { text: '14', correct: false }
+                ]
+            },
+            {
+                id: 4,
+                type: 'division',
+                typeText: 'Деление',
+                question: '<span class="math-highlight">18 ÷ 3</span> = ?',
+                answers: [
+                    { text: '4', correct: false },
+                    { text: '5', correct: false },
+                    { text: '6', correct: true },
+                    { text: '7', correct: false }
+                ]
+            },
+            {
+                id: 5,
+                type: 'multiplication',
+                typeText: 'Умножение',
+                question: 'Сколько будет <span class="math-highlight">5 × 5</span>?',
+                answers: [
+                    { text: '20', correct: false },
+                    { text: '25', correct: true },
+                    { text: '30', correct: false },
+                    { text: '15', correct: false }
+                ]
+            },
+            {
+                id: 6,
+                type: 'division',
+                typeText: 'Деление',
+                question: 'Разделите <span class="math-highlight">24 ÷ 4</span>',
+                answers: [
+                    { text: '4', correct: false },
+                    { text: '5', correct: false },
+                    { text: '6', correct: true },
+                    { text: '7', correct: false }
+                ]
+            },
+            {
+                id: 7,
+                type: 'multiplication',
+                typeText: 'Умножение',
+                question: 'Сколько будет <span class="math-highlight">7 × 3</span>?',
+                answers: [
+                    { text: '20', correct: false },
+                    { text: '21', correct: true },
+                    { text: '24', correct: false },
+                    { text: '18', correct: false }
+                ]
+            },
+            {
+                id: 8,
+                type: 'division',
+                typeText: 'Деление',
+                question: '<span class="math-highlight">28 ÷ 7</span> = ?',
+                answers: [
+                    { text: '3', correct: false },
+                    { text: '4', correct: true },
+                    { text: '5', correct: false },
+                    { text: '6', correct: false }
+                ]
+            },
+            {
+                id: 9,
+                type: 'multiplication',
+                typeText: 'Умножение',
+                question: 'Сколько будет <span class="math-highlight">8 × 2</span>?',
+                answers: [
+                    { text: '14', correct: false },
+                    { text: '16', correct: true },
+                    { text: '18', correct: false },
+                    { text: '20', correct: false }
+                ]
+            },
+            {
+                id: 10,
+                type: 'division',
+                typeText: 'Деление',
+                question: 'Разделите <span class="math-highlight">30 ÷ 5</span>',
+                answers: [
+                    { text: '4', correct: false },
+                    { text: '5', correct: false },
+                    { text: '6', correct: true },
+                    { text: '7', correct: false }
+                ]
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let userAnswers = new Array(testQuestions.length).fill(null);
+        let correctAnswers = 0;
+
+        function initTest() {
+            renderQuestion();
+            updateProgress();
+        }
+
+        function renderQuestion() {
+            const question = testQuestions[currentQuestionIndex];
+            const container = document.getElementById('questionsContainer');
+            
+            container.innerHTML = '';
+            
+            const questionHTML = `
+                <div class="question-card">
+                    <div class="question-number">${question.id}</div>
+                    <div class="question-type ${question.type}">${question.typeText}</div>
+                    <div class="question-text">${question.question}</div>
+                    <div class="answers-grid">
+                        ${question.answers.map((answer, index) => `
+                            <div class="answer-option ${userAnswers[currentQuestionIndex] === index ? 'selected' : ''}" 
+                                 onclick="selectAnswer(${index})"
+                                 data-correct="${answer.correct}">
+                                <div class="answer-text">${answer.text}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+            
+            container.innerHTML = questionHTML;
+            updateNavigationButtons();
+        }
+
+        function selectAnswer(index) {
+            const options = document.querySelectorAll('.answer-option');
+            
+            options.forEach(option => {
+                option.classList.remove('selected');
+                option.classList.remove('correct', 'wrong');
+            });
+            
+            options[index].classList.add('selected');
+            userAnswers[currentQuestionIndex] = index;
+            
+            document.getElementById('checkBtn').disabled = false;
+        }
+
+        function checkAnswer() {
+            const question = testQuestions[currentQuestionIndex];
+            const selectedIndex = userAnswers[currentQuestionIndex];
+            const options = document.querySelectorAll('.answer-option');
+            
+            if (selectedIndex === null) {
+                showHint('Сначала выберите ответ!');
+                return;
+            }
+            
+            const isCorrect = question.answers[selectedIndex].correct;
+            
+            options.forEach((option, index) => {
+                if (question.answers[index].correct) {
+                    option.classList.add('correct');
+                } else if (index === selectedIndex && !question.answers[index].correct) {
+                    option.classList.add('wrong');
+                }
+            });
+            
+            options.forEach(option => {
+                option.style.pointerEvents = 'none';
+            });
+            
+            if (isCorrect) {
+                correctAnswers++;
+                showHint('✅ Верно! Отличная работа!');
+            } else {
+                showHint('❌ Неправильно. Попробуйте ещё!');
+            }
+            
+            document.getElementById('nextBtn').disabled = false;
+            document.getElementById('checkBtn').disabled = true;
+        }
+
+        function nextQuestion() {
+            if (currentQuestionIndex < testQuestions.length - 1) {
+                currentQuestionIndex++;
+                renderQuestion();
+                updateProgress();
+            } else {
+                finishTest();
+            }
+        }
+
+        function prevQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                renderQuestion();
+                updateProgress();
+            }
+        }
+
+        function updateProgress() {
+            const progressFill = document.getElementById('progressFill');
+            const currentQuestion = document.getElementById('currentQuestion');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const checkBtn = document.getElementById('checkBtn');
+            
+            const progress = ((currentQuestionIndex + 1) / testQuestions.length) * 100;
+            progressFill.style.width = `${progress}%`;
+            
+            currentQuestion.textContent = `Вопрос ${currentQuestionIndex + 1} из ${testQuestions.length}`;
+            
+            prevBtn.disabled = currentQuestionIndex === 0;
+            nextBtn.disabled = currentQuestionIndex === testQuestions.length - 1 || userAnswers[currentQuestionIndex] === null;
+            checkBtn.disabled = userAnswers[currentQuestionIndex] === null;
+        }
+
+        function showHint(text) {
+            const hintBubble = document.getElementById('hintBubble');
+            const hintText = document.getElementById('hintText');
+            
+            hintText.textContent = text;
+            hintBubble.classList.add('show');
+            
+            setTimeout(() => {
+                hintBubble.classList.remove('show');
+            }, 2000);
+        }
+
+        function finishTest() {
+            const total = testQuestions.length;
+            const percentage = Math.round((correctAnswers / total) * 100);
+            
+            let icon, title, message;
+            
+            if (percentage >= 90) {
+                icon = '🏆'; title = 'Математический гений!'; 
+                message = 'Вы отлично знаете умножение и деление!';
+            } else if (percentage >= 70) {
+                icon = '⭐'; title = 'Отличный результат!';
+                message = 'Хорошо справились с заданиями!';
+            } else if (percentage >= 50) {
+                icon = '👍'; title = 'Неплохо!';
+                message = 'Есть что повторить, продолжайте тренироваться!';
+            } else {
+                icon = '📚'; title = 'Потренируйтесь ещё!';
+                message = 'Повторите таблицу умножения и деления!';
+            }
+            
+            document.getElementById('resultIcon').textContent = icon;
+            document.getElementById('resultTitle').textContent = title;
+            document.getElementById('resultScore').textContent = `${correctAnswers}/${total}`;
+            document.getElementById('correctCount').textContent = correctAnswers;
+            document.getElementById('incorrectCount').textContent = total - correctAnswers;
+            document.getElementById('percentage').textContent = `${percentage}%`;
+            document.getElementById('resultMessage').textContent = message;
+            
+            document.getElementById('resultModal').classList.add('active');
+        }
+
+        function closeResult() {
+            document.getElementById('resultModal').classList.remove('active');
+        }
+
+        function restartTest() {
+            currentQuestionIndex = 0;
+            userAnswers = new Array(testQuestions.length).fill(null);
+            correctAnswers = 0;
+            
+            closeResult();
+            initTest();
+        }
+
+        document.addEventListener('DOMContentLoaded', initTest);
+    </script>
+</body>
+</html>
